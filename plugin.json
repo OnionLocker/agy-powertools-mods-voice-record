@@ -1,0 +1,10 @@
+{
+  "name": "agy-powertools-mods-voice-record",
+  "displayName": "Voice Recorder for Gemini",
+  "version": "1.1.0",
+  "author": "OnionLocker",
+  "license": "MIT",
+  "repository": "https://github.com/OnionLocker/agy-powertools-mods-voice-record",
+  "description": "Adds an inline WAV audio recorder button next to voice dictation in the composer bar, attaches raw audio directly for Gemini (Local & SSH), and auto-deletes ephemeral voice files after each turn.",
+  "logo": "assets/logo.svg"
+}

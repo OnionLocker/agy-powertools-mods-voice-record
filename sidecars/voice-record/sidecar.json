@@ -1,0 +1,13 @@
+{
+  "command": "node",
+  "args": [
+    "main.mjs"
+  ],
+  "env": {
+    "NODE_USE_ENV_PROXY": "0"
+  },
+  "restart_policy": "always",
+  "display_name": "Voice Recorder",
+  "description": "Injects an inline ephemeral WAV recorder next to dictation in Antigravity composer bars (Local & SSH).",
+  "has_web_ui": false
+}

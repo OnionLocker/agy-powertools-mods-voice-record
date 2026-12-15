@@ -1,0 +1,12 @@
+{
+  "agy-powertools-mods-voice-record/ephemeral-cleanup": {
+    "enabled": true,
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node ./scripts/cleanup-audio-hook.mjs",
+        "timeout": 5
+      }
+    ]
+  }
+}

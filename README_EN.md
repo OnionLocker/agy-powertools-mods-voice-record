@@ -7,7 +7,7 @@ A lightweight companion plugin for **Antigravity 2.0** (works standalone or side
 ## Features
 
 - **Inline composer button**: Mounts seamlessly in the composer footer bar and adapts automatically to Antigravity light/dark themes and custom CSS themes.
-- **Direct raw audio for Gemini**: Records 16 kHz mono 16-bit PCM WAV directly in memory (zero external dependencies) and attaches it to the composer — or click the blue `↑` button while recording to stop and send immediately.
+- **Direct raw audio & full-payload send**: Records 16 kHz mono 16-bit PCM WAV directly in memory (zero external dependencies) and attaches it to the composer. Clicking the blue `↑` button, Antigravity's native Send button, or pressing `Enter` while recording automatically bundles the recording together with all existing text, `@file` mentions, images, and file attachments into one single message (with zero-loss attachment preservation).
 - **Shortcuts**:
   - `Alt + Shift + R`: Start / stop recording and attach to composer
   - `Esc`: Cancel and discard current recording

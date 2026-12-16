@@ -402,12 +402,15 @@
         const dt = new DataTransfer();
         dt.items.add(file);
         if (typeof DragEvent === 'function') {
-          target.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: dt }));
-          return true;
+          target.dispatchEvent(new DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer: dt }));
+          const dropEv = new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: dt });
+          target.dispatchEvent(dropEv);
+          if (dropEv.defaultPrevented) return true;
         }
         if (typeof ClipboardEvent === 'function') {
-          target.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: dt }));
-          return true;
+          const pasteEv = new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: dt });
+          target.dispatchEvent(pasteEv);
+          if (pasteEv.defaultPrevented) return true;
         }
       } catch {}
     }

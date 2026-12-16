@@ -15,10 +15,11 @@
   - `Alt + Shift + R`：开始 / 停止录音（停止后附加到当前输入框）
   - `Esc`：取消当前录音并丢弃
 - **本地 & 远程 SSH 窗口通用**：录音在本地 Electron 渲染进程完成，即使连接远程 SSH 服务器也能直接调用本机麦克风录音发送。
-- **用完即删（零残留）**：
+- **删音频、留文字（零残留不失忆）**：
   - 录音过程 100% 在内存中完成，不在本地写入任何临时文件。
   - 生成的 WAV 尾部写入标准 RIFF `LIST/INFO/ICMT` 标记（`AGY_VOICE_EPHEMERAL`）。
-  - 通过 `Stop` 生命周期 Hook（`scripts/cleanup-audio-hook.mjs`），在每轮对话结束后精准删除 `.user_uploaded/*.wav` 中带该标记的录音文件，**不会误删用户手动上传的任何音频**。
+  - 通过内置规则（`rules/AGENTS.md`），当用户发送纯语音消息时，模型在回复开头自动以一行简洁引用块（`> 🎙️ 语音内容：...`）保留结合上下文转写的文字与关键语气，让后续轮次和历史记录不丢失对话意图。
+  - 通过 `Stop` 生命周期 Hook（`scripts/cleanup-audio-hook.mjs`），在每轮对话结束后精准删除 `.user_uploaded/*.wav` 中带该标记的录音文件，**不占磁盘和后续音频 Token，且不会误删用户手动上传的任何音频**。
 - **面向 AGY 版本更新的多层兼容**：
   - 多级对话框与按钮锚点降级查找（`.surface-composer-card` → `[data-testid="agent-input-box"]` → 结构兜底），避免官方 UI 类名微调导致按钮消失。
   - 多级音频附件注入（Powertools 原生适配器 → React Fiber → `<input type="file">` → `Drop/Paste` 兜底）。
@@ -88,6 +89,7 @@ curl -fsSL https://raw.githubusercontent.com/OnionLocker/agy-powertools-mods-voi
 - **注册组件**：
   - 1 个本地 Sidecar：`sidecars/voice-record`（仅负责向 Antigravity 窗口注入录音按钮脚本）
   - 1 个 `Stop` Hook：`scripts/cleanup-audio-hook.mjs`（仅删除带 `AGY_VOICE_EPHEMERAL` 标记的 `.wav` 文件）
+  - 1 条上下文留档规则：`rules/AGENTS.md`（仅在纯语音消息回复开头保留一行精简转写，避免删音频后后续轮次失忆）
 
 ---
 

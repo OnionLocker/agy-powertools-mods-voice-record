@@ -12,10 +12,11 @@ A lightweight companion plugin for **Antigravity 2.0** (works standalone or side
   - `Alt + Shift + R`: Start / stop recording and attach to composer
   - `Esc`: Cancel and discard current recording
 - **Local & SSH support**: Recording runs inside your local Electron renderer window, so your local microphone works even when connected to a remote SSH host.
-- **Ephemeral auto-cleanup**:
+- **Ephemeral audio + context-preserving transcript**:
   - 100% in-memory recording; no temporary files written by the plugin.
   - Embeds a standard RIFF `LIST/INFO/ICMT` marker (`AGY_VOICE_EPHEMERAL`) in the WAV tail.
-  - A `Stop` lifecycle hook (`scripts/cleanup-audio-hook.mjs`) removes only `.user_uploaded/*.wav` files carrying that marker after each turn completes, leaving manually uploaded `.wav` files untouched.
+  - A bundled rule (`rules/AGENTS.md`) instructs the model to open voice-only replies with a single concise, context-aware blockquote (`> 🎙️ Voice: ...`), preserving spoken intent (and material tone) across future turns and chat history.
+  - A `Stop` lifecycle hook (`scripts/cleanup-audio-hook.mjs`) removes only `.user_uploaded/*.wav` files carrying that marker after each turn completes, saving disk space and audio tokens while leaving manually uploaded `.wav` files untouched.
 - **Resilient across AGY updates**:
   - Multi-tier composer & button anchor discovery (`.surface-composer-card` → `[data-testid="agent-input-box"]` → structural fallback).
   - Multi-tier file attachment (Powertools native adapter → React Fiber → `<input type="file">` → synthetic `Drop/Paste`).
@@ -51,7 +52,7 @@ Antigravity auto-updates may relaunch the app without `--remote-debugging-port=0
 
 - Connects only to Antigravity's local loopback CDP port (`127.0.0.1`, read from `DevToolsActivePort`).
 - Zero external network requests, never modifies `app.asar` or `agy-powertools/`, and reads/stores no credentials.
-- Registers one local sidecar (`sidecars/voice-record`) and one `Stop` cleanup hook (`scripts/cleanup-audio-hook.mjs`).
+- Registers one local sidecar (`sidecars/voice-record`), one `Stop` cleanup hook (`scripts/cleanup-audio-hook.mjs`), and one context-preservation rule (`rules/AGENTS.md`).
 
 ## Uninstall
 

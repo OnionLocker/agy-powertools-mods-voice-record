@@ -35,7 +35,7 @@ fi
 
 echo "Installing ${PLUGIN_ID} to ${TARGET_DIR} ..."
 mkdir -p "$TARGET_DIR"
-for item in plugin.json hooks.json README.md README_EN.md LICENSE assets scripts sidecars; do
+for item in plugin.json hooks.json README.md README_EN.md LICENSE assets rules scripts sidecars; do
   if [ -e "${SOURCE_DIR}/${item}" ]; then
     cp -R "${SOURCE_DIR}/${item}" "${TARGET_DIR}/"
   fi

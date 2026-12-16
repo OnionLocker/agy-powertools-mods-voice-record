@@ -53,7 +53,7 @@ try {
   Write-Host "Installing $PluginId to $TargetDir ..." -ForegroundColor Cyan
   New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null
 
-  $CopyItems = @("plugin.json", "hooks.json", "README.md", "README_EN.md", "LICENSE", "assets", "scripts", "sidecars")
+  $CopyItems = @("plugin.json", "hooks.json", "README.md", "README_EN.md", "LICENSE", "assets", "rules", "scripts", "sidecars")
   foreach ($item in $CopyItems) {
     $srcItem = Join-Path $SourceDir $item
     if (Test-Path $srcItem) {
